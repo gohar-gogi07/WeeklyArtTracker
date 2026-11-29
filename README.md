@@ -2,11 +2,20 @@
 
 # The goal of this project: help track weekly hours spent drawing to hopefully encourage/motivate me to draw more. The program allows the user to log daily the amount of time they spent drawing that day and what materials they used. At the end of the week, the program will the provide a summary of the user's weekly statistics. Something of this sort:
 
-# Week of MM/DD/YY to MM/DD/YY
-# ----------------------------
-# Average hours spent drawing every day: ___ hrs/day
-# Materials used: ____(MM/DD), ____(MM/DD), ____(MM/DD) ... 
-# Overall score: __/10 (along with a score breakdown in parantheses)
+# SAMPLE OUTPUT of Main Menu:
+
+# - - - - - - - < WELCOME TO WEEKLY ART TRACKER! > - - - - - - -
+# Today: 2026-11-29
+
+# What would you like to do?
+# ..............................
+# 1)  Enter today's hours
+# 2)  Enter materials used
+# 3)  View today's hours
+# 4)  View this week's hours
+# 5)  View overall week summary
+# 6)  Exit
+# ..............................
 
 
 # Future Plans/Schedule:
