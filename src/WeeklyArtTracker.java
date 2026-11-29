@@ -60,15 +60,12 @@ public class WeeklyArtTracker {
         return weekDrawingHrs;
     }
 
-
-
     /** 
      * Return the current materials used
      */
     public ArrayList<String> getMaterials() {
         return weeklyMaterials;
     }
-
 
     /**
      * Adds the new used material to this week's metrials' list, if
@@ -83,6 +80,23 @@ public class WeeklyArtTracker {
         }
 
         return false;
+    }
+
+    /**
+     * Returns weekly summary statistics.
+     */
+    public String getWeeklySummary() {
+
+        String summary = "THIS WEEK'S STATISTICS:\n";
+        summary += "Average daily hours: " + (dayDrawingHrs / 7) + "\n";
+        summary += "Total week hours: " + weekDrawingHrs + "\n";
+        summary += "Materials used:\n";
+
+        for (String mat : weeklyMaterials) {
+            summary += "> " + mat + "\n";
+        }
+
+        return summary;
     }
 
 
