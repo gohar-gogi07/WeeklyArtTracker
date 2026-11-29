@@ -22,10 +22,13 @@ public class ArtTrackerRunner {
                         6)  Exit""";
 
         System.out.println(output);
+        System.out.println("..............................");
         input = userInput.nextLine();
     }
     public static void main(String[] args) {
          System.out.println("- - - - - - - < WELCOME TO WEEKLY ART TRACKER! > - - - - - - -");
+         System.out.println(tracker.today());
+         System.out.println();
         mainMenu();
 
         do {
@@ -42,13 +45,19 @@ public class ArtTrackerRunner {
                         double todayHours = Double.parseDouble(hoursStr);
                         
                         if (todayHours >= 0 && todayHours <= 24) {
-                            tracker.updateDayHours(todayHours);
-                            asking = false;
-                            System.out.println("------------------------------");
-                            System.out.println("Hours stored!");
-                            System.out.println("------------------------------");
-                            System.out.println();
-                            mainMenu();
+
+                            if (tracker.updateDayHours(todayHours)) {
+                                asking = false;
+                                System.out.println("------------------------------");
+                                System.out.println("Hours stored!");
+                                System.out.println("------------------------------");
+                                System.out.println();
+                                mainMenu();
+                            } else {
+                                System.out.println("Sorry, daily hours cannot exceed 24");
+                                mainMenu();
+                            }   
+                
                         } else {
                             System.out.println("Sorry, invalid hours input.");
                         }
@@ -57,6 +66,7 @@ public class ArtTrackerRunner {
 
                     } catch(Exception e) {
                         System.out.println("Sorry, that is an invalid input.");
+                        e.printStackTrace();
                     }
 
                 } while(asking);
@@ -106,8 +116,7 @@ public class ArtTrackerRunner {
 
             if (input.equals("5")) {
 
-                String sum = tracker.getWeeklySummary();
-                System.out.println(sum);
+                tracker.getWeeklySummary();
                 System.out.println();
                 mainMenu();
 
