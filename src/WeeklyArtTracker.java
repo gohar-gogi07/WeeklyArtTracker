@@ -1,29 +1,32 @@
 import java.util.ArrayList;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.TextStyle;
+
+
 
 public class WeeklyArtTracker {
     
 
 
     private static double weekDrawingHrs = 0;
-    private double dayDrawingHrs;
+    //private double dayDrawingHrs;
     private ArrayList<String> weeklyMaterials = new ArrayList<String>();
+    private double[] dayDrawingHrs;
+    private LocalDate date = LocalDate.now();
+    private DayOfWeek dow = date.getDayOfWeek();
    
 
 
     public WeeklyArtTracker() {
-        this.dayDrawingHrs = 0;
-        // check that its not eod sunday?
-        // if it is eod sunday, change week hours to 0
-        // if not already 0
-        // also change materials to a blank arraylist
+        this.dayDrawingHrs = new double[7];
 
+        if (dow.equals(DayOfWeek.SUNDAY)) {
+            weekDrawingHrs = 0;
+            weeklyMaterials.clear();
 
-        /*
-            if () {
-            this.weekDrawingHrs += dayDrawingHrs;
-            }
-        */
+        }
 
 
     }
@@ -37,20 +40,31 @@ public class WeeklyArtTracker {
     */
     public boolean updateDayHours(double hours) {
 
+        int index = (dow.getValue() - 1);
         if (hours >= 0 && hours <= 24) {
-            dayDrawingHrs += hours;
-            weekDrawingHrs += dayDrawingHrs;
-            return true;
+            if ((dayDrawingHrs[index] + hours) <= 24) {
+                dayDrawingHrs[index] += hours;
+                weekDrawingHrs += hours;
+                return true;
+            }
         }
 
         return false;
     }
 
     /**
+     * @return today's date
+     */
+    public LocalDate today() {
+        return date;
+    }
+
+    /**
      * Returns the current day's drawing hours.
      */
     public double getDayHours() {
-        return dayDrawingHrs;
+        int index = dow.getValue() - 1;
+        return dayDrawingHrs[index];
     }
 
     /**
@@ -85,18 +99,31 @@ public class WeeklyArtTracker {
     /**
      * Returns weekly summary statistics.
      */
-    public String getWeeklySummary() {
+    public void getWeeklySummary() {
 
-        String summary = "THIS WEEK'S STATISTICS:\n";
-        summary += "Average daily hours: " + (dayDrawingHrs / 7) + "\n";
-        summary += "Total week hours: " + weekDrawingHrs + "\n";
-        summary += "Materials used:\n";
+        System.out.println("THIS WEEK'S STATISTICS:");
+        
+        for(int i = 0; i < dayDrawingHrs.length; i++) {
+            DayOfWeek day = DayOfWeek.of(i + 1);
+        
+            System.out.println(day + ": " + dayDrawingHrs[i]);
 
-        for (String mat : weeklyMaterials) {
-            summary += "> " + mat + "\n";
         }
 
-        return summary;
+        System.out.println("Average daily hours: " + String.format("%.2f", (weekDrawingHrs / 7)));
+        System.out.println("Total week hours: " + weekDrawingHrs);
+        System.out.println("Materials used:");
+    
+        if (weeklyMaterials.isEmpty()) {
+            System.out.println("None recorded.");
+        } else {
+            for (String mat : weeklyMaterials) {
+                System.out.println("> " + mat );
+            }
+        }
+        
+
+
     }
 
 
