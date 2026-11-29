@@ -8,7 +8,7 @@ public class WeeklyArtTracker {
     private static double weekDrawingHrs = 0;
     private double dayDrawingHrs;
     private ArrayList<String> weeklyMaterials = new ArrayList<String>();
-    private LocalDate theDate;
+   
 
 
     public WeeklyArtTracker() {
@@ -20,9 +20,9 @@ public class WeeklyArtTracker {
 
 
         /*
-        if () {
+            if () {
             this.weekDrawingHrs += dayDrawingHrs;
-        }
+            }
         */
 
 
@@ -50,7 +50,7 @@ public class WeeklyArtTracker {
      * Returns the current day's drawing hours.
      */
     public double getDayHours() {
-        return dayDrawingHours;
+        return dayDrawingHrs;
     }
 
     /**
@@ -58,6 +58,15 @@ public class WeeklyArtTracker {
      */
     public double getWeekHours() {
         return weekDrawingHrs;
+    }
+
+
+
+    /** 
+     * Return the current materials used
+     */
+    public ArrayList<String> getMaterials() {
+        return weeklyMaterials;
     }
 
 
@@ -75,7 +84,6 @@ public class WeeklyArtTracker {
 
         return false;
     }
-
 
 
 
