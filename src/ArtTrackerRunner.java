@@ -26,7 +26,10 @@ public class ArtTrackerRunner {
         input = userInput.nextLine();
     }
     public static void main(String[] args) {
+
+        System.out.println();
          System.out.println("- - - - - - - < WELCOME TO WEEKLY ART TRACKER! > - - - - - - -");
+         System.out.print("Today: ");
          System.out.println(tracker.today());
          System.out.println();
         mainMenu();
@@ -76,6 +79,7 @@ public class ArtTrackerRunner {
             if (input.equals("2")) {
 
                 Scanner sc = new Scanner(System.in);
+
                 System.out.println("Please enter materials used seperated by commas, and without spaces");
                 String userMats = sc.nextLine();
 
@@ -87,7 +91,6 @@ public class ArtTrackerRunner {
                 System.out.println();
                 System.out.println("Current Materials: ");
                 ArrayList<String> mats = tracker.getMaterials();
-
                 for (String mat : mats) {
                     System.out.print(mat + " ");
                 }
@@ -116,15 +119,18 @@ public class ArtTrackerRunner {
 
             if (input.equals("5")) {
 
+                System.out.println("----------------------------------------");
                 tracker.getWeeklySummary();
                 System.out.println();
+                System.out.println("SCORE: " + tracker.weeklyScore());
+                System.out.println("----------------------------------------");
                 mainMenu();
 
             }
 
             if (input.equals("6")) {
                 System.out.println("------------------------------");
-                System.out.println("Thank you, bye!");
+                System.out.println("Thank you for logging in your statistics today. Goodbye!");
                 running = false;
             }
 
