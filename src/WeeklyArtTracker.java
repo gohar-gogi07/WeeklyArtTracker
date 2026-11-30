@@ -105,7 +105,6 @@ public class WeeklyArtTracker {
         
         for(int i = 0; i < dayDrawingHrs.length; i++) {
             DayOfWeek day = DayOfWeek.of(i + 1);
-        
             System.out.println(day + ": " + dayDrawingHrs[i]);
 
         }

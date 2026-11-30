@@ -1,22 +1,120 @@
 # WeeklyArtTracker
 
-# The goal of this project: help track weekly hours spent drawing to hopefully encourage/motivate me to draw more. The program allows the user to log daily the amount of time they spent drawing that day and what materials they used. At the end of the week, the program will the provide a summary of the user's weekly statistics. Something of this sort:
+# A command-line Java app that logs how many hours you draw each day and which materials you use, then gives you a weekly summary.
 
-# SAMPLE OUTPUT of Main Menu:
+# PROBELM: 
+# I like to draw and want to get myself to draw more. This app makes me log my drawing time every day so I can see my weekly totals and stay motivated.
 
-# - - - - - - - < WELCOME TO WEEKLY ART TRACKER! > - - - - - - -
-# Today: 2026-11-29
+# HOW IT WORKS
+# 'ArtTrackerRunner' shows a text menu and reads user inputs, while `WeeklyArtTracker` stores the data: draiwng hours for each day (using `LocalDate` and `DayOfWeek` to pick the right slot in an array), this week's total hours, and a list of used materials/medium. Daily hours are validated (0 to 24 per entry, 24 max per day), and the weekly summary shows each day, the average, the total, materials used, and overall score.
 
-# What would you like to do?
-# ..............................
-# 1)  Enter today's hours
-# 2)  Enter materials used
-# 3)  View today's hours
-# 4)  View this week's hours
-# 5)  View overall week summary
-# 6)  Exit
-# ..............................
+# DIAGRAM
 
+# SAMPLE RUN OF PROGRAM:
+```
+- - - - - - - < WELCOME TO WEEKLY ART TRACKER! > - - - - - - -
+Today: 2026-11-29
+
+What would you like to do?
+..............................
+1)  Enter today's hours
+2)  Enter materials used
+3)  View today's hours
+4)  View this week's hours
+5)  View overall week summary
+6)  Exit
+..............................
+1
+How many hours have you spent drawing today?
+2.5
+------------------------------
+Hours stored!
+------------------------------
+
+What would you like to do?
+..............................
+1)  Enter today's hours
+2)  Enter materials used
+3)  View today's hours
+4)  View this week's hours
+5)  View overall week summary
+6)  Exit
+..............................
+2
+Please enter materials used seperated by commas, and without spaces
+markers,pencil,crayons,pencil
+
+Current Materials: 
+markers pencil crayons 
+What would you like to do?
+..............................
+1)  Enter today's hours
+2)  Enter materials used
+3)  View today's hours
+4)  View this week's hours
+5)  View overall week summary
+6)  Exit
+..............................
+3
+------------------------------
+Today, you have spent 2.5 hours darwing!
+------------------------------
+
+What would you like to do?
+..............................
+1)  Enter today's hours
+2)  Enter materials used
+3)  View today's hours
+4)  View this week's hours
+5)  View overall week summary
+6)  Exit
+..............................
+4
+------------------------------
+This week, you have spent 2.5 hours drawing!
+------------------------------
+
+What would you like to do?
+..............................
+1)  Enter today's hours
+2)  Enter materials used
+3)  View today's hours
+4)  View this week's hours
+5)  View overall week summary
+6)  Exit
+..............................
+5
+----------------------------------------
+THIS WEEK'S STATISTICS:
+MONDAY: 0.0
+TUESDAY: 0.0
+WEDNESDAY: 0.0
+THURSDAY: 0.0
+FRIDAY: 0.0
+SATURDAY: 0.0
+SUNDAY: 2.5
+
+Average daily hours: 0.36
+Total week hours: 2.5
+Materials used:
+> markers
+> pencil
+> crayons
+
+SCORE: This week's score is a 1/5! Good effort this week. Try to find more time and mediums to draw with next week.
+----------------------------------------
+What would you like to do?
+..............................
+1)  Enter today's hours
+2)  Enter materials used
+3)  View today's hours
+4)  View this week's hours
+5)  View overall week summary
+6)  Exit
+..............................
+6
+------------------------------
+```
 
 # Future Plans/Schedule:
 
@@ -25,9 +123,26 @@
 # > Option to change the theme of the prompt? (like animals, nature, fantasy, etc.)
 
 
-# Tech Stack
+# TECH STACK
+# > Language: Java (JDK 21)
+# > Libraries: 'java.time' (LocalDate, DayOfWeek)
 
-# > Language: Java
-# > Random word API I'm hoping to use: https://random-word-api.herokuapp.com/home
-# The random word is given in a JSON file from which my program will be able to read it.
-# Libraries I will probably use: LocalDate
+# SETUP
+# > Install JDK version 21 or later; double check with 'java iversion'
+# > Clone git repository and cd into project file using:
+```
+git clone https://github.com/gohar-gogi07/WeeklyArtTracker.git
+cd WeeklyArtTracker/src 
+```
+# > To run the project, use:
+```
+javac *.java
+java ArTrackerRunner.java
+```
+
+# ROADMAP
+
+# DEMO
+```
+https://youtu.be/Ue5rzoMmSpk
+```
