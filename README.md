@@ -9,6 +9,7 @@
 # 'ArtTrackerRunner' shows a text menu and reads user inputs, while `WeeklyArtTracker` stores the data: draiwng hours for each day (using `LocalDate` and `DayOfWeek` to pick the right slot in an array), this week's total hours, and a list of used materials/medium. Daily hours are validated (0 to 24 per entry, 24 max per day), and the weekly summary shows each day, the average, the total, materials used, and overall score.
 
 # DIAGRAM
+![System diagram](\docs\WeeklyArtTrackerFlowchart_Gohar.drawio.svg)
 
 # SAMPLE RUN OF PROGRAM:
 ```
@@ -125,10 +126,11 @@ What would you like to do?
 
 # TECH STACK
 # > Language: Java (JDK 21)
-# > Libraries: 'java.time' (LocalDate, DayOfWeek)
+# > Libraries: java.time (LocalDate, DayOfWeek)
 
 # SETUP
-# > Install JDK version 21 or later; double check with 'java iversion'
+# > Install JDK version 21 or later; double check with 
+'java version'
 # > Clone git repository and cd into project file using:
 ```
 git clone https://github.com/gohar-gogi07/WeeklyArtTracker.git
@@ -141,7 +143,16 @@ java ArTrackerRunner.java
 ```
 
 # ROADMAP
-
+```
+- [x] Create basic `WeeklyArtTracker` class in `src` with variables that store the local date, the user's logged hours, and materials used
+- [x] Daily hours tracking/logging feature (prompt the user for the day's hours and store them)
+- [x] Materials tracking feature (prompt the user for materials used and store them)
+- [x] Weekly summary of daily hours, average daily drawing hours, materials, and a score out of 5
+- [ ] Score breakdown for weekly score
+- [ ] Access a random word generator API
+- [ ] Let the user choose whether to use the prompt generator
+- [ ] Return the random word as: "Sketch the first thing that comes to mind when you read the word:___"
+```
 # DEMO
 ```
 https://youtu.be/Ue5rzoMmSpk
