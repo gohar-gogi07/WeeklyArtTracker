@@ -117,20 +117,15 @@ What would you like to do?
 ------------------------------
 ```
 
-# Future Plans/Schedule:
-
-# > Add score breakdown feature (how is the score decided and what it means)
-# > Add random prompt generator (Sample output: Sketch the first thing that comes to mind when you see the word: ____ ) 
-# > Option to change the theme of the prompt? (like animals, nature, fantasy, etc.)
-
-
 # TECH STACK
 # > Language: Java (JDK 21)
 # > Libraries: java.time (LocalDate, DayOfWeek)
 
 # SETUP
 # > Install JDK version 21 or later; double check with 
-'java version'
+```
+java -version
+```
 # > Clone git repository and cd into project file using:
 ```
 git clone https://github.com/gohar-gogi07/WeeklyArtTracker.git
@@ -144,14 +139,14 @@ java ArTrackerRunner.java
 
 # ROADMAP
 ```
-- [x] Create basic `WeeklyArtTracker` class in `src` with variables that store the local date, the user's logged hours, and materials used
-- [x] Daily hours tracking/logging feature (prompt the user for the day's hours and store them)
-- [x] Materials tracking feature (prompt the user for materials used and store them)
-- [x] Weekly summary of daily hours, average daily drawing hours, materials, and a score out of 5
-- [ ] Score breakdown for weekly score
-- [ ] Access a random word generator API
-- [ ] Let the user choose whether to use the prompt generator
-- [ ] Return the random word as: "Sketch the first thing that comes to mind when you read the word:___"
+ [x] Create basic `WeeklyArtTracker` class in `src` with variables that store the local date, the user's logged hours, and materials used
+ [x] Daily hours tracking/logging feature (prompt the user for the day's hours and store them)
+ [x] Materials tracking feature (prompt the user for materials used and store them)
+ [x] Weekly summary of daily hours, average daily drawing hours, materials, and a score out of 5
+ [ ] Score breakdown for weekly score
+ [ ] Access a random word generator API
+ [ ] Let the user choose whether to use the prompt generator
+ [ ] Return the random word as: "Sketch the first thing that comes to mind when you read the word:___"
 ```
 # DEMO
 ```
